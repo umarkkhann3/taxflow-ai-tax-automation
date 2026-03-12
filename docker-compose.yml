@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: taxflow
+      POSTGRES_USER: taxflow
+      POSTGRES_PASSWORD: taxflow
+    ports:
+      # Host 5433 to avoid conflict with existing Postgres on 5432
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}
+

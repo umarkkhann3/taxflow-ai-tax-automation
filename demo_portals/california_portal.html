@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>California CDTFA - Sales Tax Filing</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 1rem; }
+    h1 { font-size: 1.25rem; color: #1a1a1a; }
+    .form-group { margin-bottom: 0.75rem; }
+    label { display: block; margin-bottom: 0.2rem; font-weight: 500; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { background: #b71234; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem; }
+    .confirmation { display: none; background: #e8f5e9; padding: 1rem; border-radius: 4px; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>California Sales Tax Filing</h1>
+  <p>Simple vertical form. Complete all fields and submit.</p>
+  <section id="form_section">
+    <form id="filing_form">
+      <div class="form-group">
+        <label for="ca_taxpayer_name">Taxpayer Name</label>
+        <input id="ca_taxpayer_name" name="taxpayer_name" type="text" />
+      </div>
+      <div class="form-group">
+        <label for="ca_business_id">Business ID</label>
+        <input id="ca_business_id" name="business_id" type="text" />
+      </div>
+      <div class="form-group">
+        <label for="ca_filing_period">Filing Period</label>
+        <select id="ca_filing_period" name="filing_period">
+          <option value="monthly">Monthly</option>
+          <option value="quarterly" selected>Quarterly</option>
+          <option value="annual">Annual</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ca_gross_sales">Gross Sales ($)</label>
+        <input id="ca_gross_sales" name="gross_sales" type="number" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="ca_taxable_sales">Taxable Sales ($)</label>
+        <input id="ca_taxable_sales" name="taxable_sales" type="number" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="ca_exempt_sales">Exempt Sales ($)</label>
+        <input id="ca_exempt_sales" name="exempt_sales" type="number" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="ca_shipping_total">Shipping Total ($)</label>
+        <input id="ca_shipping_total" name="shipping_total" type="number" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="ca_discount_total">Discount Total ($)</label>
+        <input id="ca_discount_total" name="discount_total" type="number" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="ca_tax_due">Tax Due ($)</label>
+        <input id="ca_tax_due" name="tax_due" type="number" step="0.01" required />
+      </div>
+      <div class="form-group">
+        <label for="ca_city">City</label>
+        <input id="ca_city" name="city" type="text" />
+      </div>
+      <div class="form-group">
+        <label for="ca_state">State</label>
+        <input id="ca_state" name="state" type="text" />
+      </div>
+      <div class="form-group">
+        <label for="ca_zip">ZIP</label>
+        <input id="ca_zip" name="zip" type="text" />
+      </div>
+      <button id="ca_submit_btn" type="submit">Submit Filing</button>
+    </form>
+  </section>
+  <div id="confirmation_section" class="confirmation">
+    <p id="ca_confirmation_text">Tax filing submitted successfully.</p>
+    <p>Confirmation number: <span id="ca_confirmation_id"></span></p>
+  </div>
+  <script>
+    document.getElementById("filing_form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("ca_confirmation_id").textContent = "CA-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      document.getElementById("confirmation_section").style.display = "block";
+      document.getElementById("form_section").style.display = "none";
+    });
+  </script>
+</body>
+</html>

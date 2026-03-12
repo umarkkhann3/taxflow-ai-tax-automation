@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Washington DOR - Combined Excise Tax</title>
+  <style>
+    body { font-family: Verdana, sans-serif; max-width: 520px; margin: 2rem auto; padding: 1rem; }
+    .field-group { margin-bottom: 0.75rem; }
+    .field-group label { display: block; margin-bottom: 0.25rem; }
+    .field-group input, .field-group select { padding: 0.5rem; width: 100%; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .field-group input:disabled { background: #eee; cursor: not-allowed; }
+    #wa_submit_btn { background: #4a90d9; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem; }
+    #wa_submit_btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #wa_confirmation_text { display: none; background: #d4edda; padding: 1rem; border-radius: 4px; margin-top: 1rem; }
+    #wa_confirmation_text.visible { display: block; }
+  </style>
+</head>
+<body>
+  <h1>Washington Combined Excise Tax Return</h1>
+  <p>Fields unlock in order. Automation uses JS helper to fill all at once.</p>
+
+  <form id="wa_form">
+    <div class="field-group">
+      <label for="wa_taxpayer_name">Taxpayer Name</label>
+      <input type="text" id="wa_taxpayer_name" />
+    </div>
+    <div class="field-group">
+      <label for="wa_business_id">Business ID</label>
+      <input type="text" id="wa_business_id" />
+    </div>
+    <div class="field-group">
+      <label for="wa_filing_period">Filing Period</label>
+      <input type="text" id="wa_filing_period" list="wa_periods" />
+      <datalist id="wa_periods"><option value="monthly"><option value="quarterly"><option value="annual"></datalist>
+    </div>
+    <div class="field-group">
+      <label for="wa_gross_sales">Gross Sales ($)</label>
+      <input type="number" step="0.01" id="wa_gross_sales" />
+    </div>
+    <div class="field-group">
+      <label for="wa_taxable_sales">Taxable Sales ($)</label>
+      <input type="number" step="0.01" id="wa_taxable_sales" />
+    </div>
+    <div class="field-group">
+      <label for="wa_exempt_sales">Exempt Sales ($)</label>
+      <input type="number" step="0.01" id="wa_exempt_sales" />
+    </div>
+    <div class="field-group">
+      <label for="wa_shipping_total">Shipping Total ($)</label>
+      <input type="number" step="0.01" id="wa_shipping_total" />
+    </div>
+    <div class="field-group">
+      <label for="wa_discount_total">Discount Total ($)</label>
+      <input type="number" step="0.01" id="wa_discount_total" />
+    </div>
+    <div class="field-group">
+      <label for="wa_tax_due">Tax Due ($)</label>
+      <input type="number" step="0.01" id="wa_tax_due" />
+    </div>
+    <div class="field-group">
+      <label for="wa_city">City</label>
+      <input type="text" id="wa_city" />
+    </div>
+    <div class="field-group">
+      <label for="wa_state">State</label>
+      <input type="text" id="wa_state" />
+    </div>
+    <div class="field-group">
+      <label for="wa_zip">ZIP</label>
+      <input type="text" id="wa_zip" />
+    </div>
+    <button type="button" id="wa_submit_btn">Submit</button>
+  </form>
+
+  <div id="wa_confirmation_text">
+    <p>Tax filing submitted successfully.</p>
+    <p>Confirmation number: <span id="wa_confirmation_id"></span></p>
+  </div>
+
+  <script>
+    (function() {
+      var fields = ["taxpayer_name", "business_id", "filing_period", "gross_sales", "taxable_sales", "exempt_sales", "shipping_total", "discount_total", "tax_due", "city", "state", "zip"];
+      var btn = document.getElementById("wa_submit_btn");
+      window.enableWashingtonTaxFields = function(p) {
+        if (!p) return;
+        var map = { taxpayer_name: "wa_taxpayer_name", business_id: "wa_business_id", filing_period: "wa_filing_period", gross_sales: "wa_gross_sales", taxable_sales: "wa_taxable_sales", exempt_sales: "wa_exempt_sales", shipping_total: "wa_shipping_total", discount_total: "wa_discount_total", tax_due: "wa_tax_due", city: "wa_city", state: "wa_state", zip: "wa_zip" };
+        fields.forEach(function(f) {
+          var id = map[f];
+          var el = document.getElementById(id);
+          if (el && p[f] !== undefined && p[f] !== null) {
+            el.value = p[f];
+            el.disabled = false;
+          }
+        });
+        btn.disabled = false;
+      };
+      btn.addEventListener("click", function() {
+        document.getElementById("wa_confirmation_id").textContent = "WA-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+        document.getElementById("wa_confirmation_text").classList.add("visible");
+      });
+    })();
+  </script>
+</body>
+</html>

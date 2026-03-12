@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Florida DOR - Sales Tax Return</title>
+  <style>
+    body { font-family: "Times New Roman", serif; max-width: 640px; margin: 2rem auto; padding: 1rem; background: #fafafa; }
+    .gov-form { background: #fff; padding: 1.5rem; border: 1px solid #ddd; }
+    table.gov-table { width: 100%; border-collapse: collapse; }
+    .gov-table th, .gov-table td { padding: 0.4rem 0.5rem; text-align: left; border-bottom: 1px solid #eee; }
+    .gov-table th { width: 40%; font-weight: 600; }
+    .gov-table input, .gov-table select { width: 100%; padding: 0.35rem; border: 1px solid #999; }
+    .gov-confirmation { display: none; background: #e7f3e7; padding: 1rem; border: 1px solid #2e7d32; margin-top: 1rem; }
+    .gov-confirmation.visible { display: block; }
+    .submit-cell { padding-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Florida Department of Revenue</h1>
+  <p>Sales and Use Tax Return - Table Style</p>
+
+  <div class="gov-form">
+    <form id="fl_form">
+      <table class="gov-table">
+        <tr><th>Taxpayer Name</th><td><input type="text" id="fl_taxpayer_name" /></td></tr>
+        <tr><th>Business ID</th><td><input type="text" id="fl_business_id" /></td></tr>
+        <tr><th>Filing Period</th><td><select id="fl_filing_period"><option value="monthly">Monthly</option><option value="quarterly" selected>Quarterly</option><option value="annual">Annual</option></select></td></tr>
+        <tr><th>Gross Sales ($)</th><td><input type="number" step="0.01" id="fl_gross_sales" /></td></tr>
+        <tr><th>Taxable Sales ($)</th><td><input type="number" step="0.01" id="fl_taxable_sales" /></td></tr>
+        <tr><th>Exempt Sales ($)</th><td><input type="number" step="0.01" id="fl_exempt_sales" /></td></tr>
+        <tr><th>Shipping Total ($)</th><td><input type="number" step="0.01" id="fl_shipping_total" /></td></tr>
+        <tr><th>Discount Total ($)</th><td><input type="number" step="0.01" id="fl_discount_total" /></td></tr>
+        <tr><th>Tax Due ($)</th><td><input type="number" step="0.01" id="fl_tax_due" required /></td></tr>
+        <tr><th>City</th><td><input type="text" id="fl_city" /></td></tr>
+        <tr><th>State</th><td><input type="text" id="fl_state" /></td></tr>
+        <tr><th>ZIP</th><td><input type="text" id="fl_zip" /></td></tr>
+        <tr><th></th><td class="submit-cell"><button type="button" id="fl_submit_btn">Submit Return</button></td></tr>
+      </table>
+    </form>
+  </div>
+
+  <div id="fl_confirmation_message" class="gov-confirmation">
+    <p>Tax filing submitted successfully.</p>
+    <p>Confirmation number: <span id="fl_confirmation_id"></span></p>
+  </div>
+
+  <script>
+    document.getElementById("fl_submit_btn").addEventListener("click", function() {
+      document.getElementById("fl_confirmation_id").textContent = "FL-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9);
+      document.getElementById("fl_confirmation_message").classList.add("visible");
+    });
+  </script>
+</body>
+</html>

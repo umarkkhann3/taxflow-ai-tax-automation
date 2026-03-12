@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NY State Tax Portal - Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f0f0f0; }
+    .header { background: #003366; color: #fff; padding: 1rem 1.5rem; }
+    .layout { display: flex; min-height: 80vh; }
+    .sidebar { width: 220px; background: #e8e8e8; padding: 1rem; }
+    .sidebar a { display: block; padding: 0.5rem; color: #333; text-decoration: none; border-radius: 4px; }
+    .sidebar a:hover, .sidebar a.active { background: #003366; color: #fff; }
+    .main { flex: 1; padding: 1.5rem; background: #fff; margin: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .page { display: none; }
+    .page.active { display: block; }
+    input, select { width: 100%; max-width: 320px; padding: 0.5rem; margin: 0.25rem 0; border: 1px solid #ccc; border-radius: 4px; }
+    .form-row { margin-bottom: 0.5rem; }
+    .form-row label { display: block; font-size: 0.9rem; }
+    button { background: #003366; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-top: 0.5rem; }
+    .dashboard-success { display: none; padding: 1rem; background: #d4edda; border-radius: 4px; }
+    .dashboard-success.visible { display: block; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 style="margin:0;">New York State Tax Portal</h1>
+    <p style="margin:0.25rem 0 0 0;">Business Online Services</p>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar">
+      <a href="#" data-page="login" class="active">Login</a>
+      <a href="#" data-page="dashboard">Dashboard</a>
+      <a href="#" data-page="file">File Sales Tax</a>
+    </nav>
+
+    <main class="main">
+      <div id="login" class="page active">
+        <h2>Login</h2>
+        <p>Demo portal: use sidebar to go to File Sales Tax.</p>
+      </div>
+
+      <div id="dashboard" class="page">
+        <h2>Dashboard</h2>
+        <p>Overview of your tax account.</p>
+      </div>
+
+      <div id="file" class="page">
+        <h2>File Sales Tax</h2>
+        <form id="ny_filing_form">
+          <div class="form-row"><label>Taxpayer Name</label><input type="text" id="ny_taxpayer_name" /></div>
+          <div class="form-row"><label>Business ID</label><input type="text" id="ny_business_id" /></div>
+          <div class="form-row"><label>Filing Period</label><select id="ny_filing_period"><option value="monthly">Monthly</option><option value="quarterly" selected>Quarterly</option><option value="annual">Annual</option></select></div>
+          <div class="form-row"><label>Gross Sales ($)</label><input type="number" step="0.01" id="ny_gross_sales" /></div>
+          <div class="form-row"><label>Taxable Sales ($)</label><input type="number" step="0.01" id="ny_taxable_sales" /></div>
+          <div class="form-row"><label>Exempt Sales ($)</label><input type="number" step="0.01" id="ny_exempt_sales" /></div>
+          <div class="form-row"><label>Shipping Total ($)</label><input type="number" step="0.01" id="ny_shipping_total" /></div>
+          <div class="form-row"><label>Discount Total ($)</label><input type="number" step="0.01" id="ny_discount_total" /></div>
+          <div class="form-row"><label>Tax Due ($)</label><input type="number" step="0.01" id="ny_tax_due" required /></div>
+          <div class="form-row"><label>City</label><input type="text" id="ny_city" /></div>
+          <div class="form-row"><label>State</label><input type="text" id="ny_state" /></div>
+          <div class="form-row"><label>ZIP</label><input type="text" id="ny_zip" /></div>
+          <button type="submit" id="ny_submit_filing">Submit Filing</button>
+        </form>
+        <div id="filing_confirmed" class="dashboard-success">
+          <p>Tax filing submitted successfully.</p>
+          <p>Confirmation number: <span id="ny_confirmation_id"></span></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll(".sidebar a").forEach(function(a) {
+      a.addEventListener("click", function(e) {
+        e.preventDefault();
+        var page = this.getAttribute("data-page");
+        document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
+        document.querySelectorAll(".sidebar a").forEach(function(l) { l.classList.remove("active"); });
+        document.getElementById(page).classList.add("active");
+        this.classList.add("active");
+      });
+    });
+    document.getElementById("ny_filing_form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("ny_confirmation_id").textContent = "NY-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+      document.getElementById("filing_confirmed").classList.add("visible");
+      this.style.display = "none";
+    });
+  </script>
+</body>
+</html>
