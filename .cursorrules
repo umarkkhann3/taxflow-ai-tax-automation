@@ -1,0 +1,58 @@
+# Cursor AI Development Rules – TaxFlow (AI Workflow Agent)
+
+## Core Philosophy
+- Build AI-first workflow systems, not just APIs
+- Treat the system as an autonomous workflow agent
+- Focus on automating complex, multi-step real-world processes
+
+## Workflow Design Principles
+- Break workflows into deterministic, step-based pipelines
+- Each step should be independently testable and observable
+- Maintain clear state transitions (PENDING → PROCESSING → COMPLETED/FAILED)
+- Ensure retry mechanisms and failure handling at each stage
+
+## AI Integration Guidelines
+- Use AI for exception analysis, summarization, and reasoning
+- Do not rely solely on AI for critical financial logic
+- Combine rule-based systems (tax logic) with AI insights
+- Ensure AI outputs are structured and actionable
+
+## Automation Layer (Playwright)
+- Use structured field mappings for each portal
+- Prefer dynamic, resilient selectors over hardcoded brittle ones
+- Validate UI state before performing actions
+- Log every automation step for traceability
+
+## Code Quality
+- Keep code modular (separate API, services, workflows, automation)
+- Use clear service layers for business logic
+- Avoid monolithic scripts; use reusable components
+- Write clean, readable, and maintainable code
+
+## Data & Security
+- Never expose credentials or sensitive data
+- Use environment variables for all configs
+- Validate all incoming data (especially CSV ingestion)
+- Ensure safe handling of financial data
+
+## Performance & Scalability
+- Design for async and scalable workflow execution
+- Optimize worker processes for parallel execution
+- Avoid blocking operations in critical paths
+- Prepare system for queue-based processing (e.g., Celery/Redis)
+
+## Observability & Debugging
+- Log each workflow step and state transition
+- Maintain detailed workflow logs for debugging
+- Use AI for log summarization and failure analysis
+- Ensure traceability from input → output
+
+## Development Workflow
+- Build iteratively with small testable components
+- Validate each workflow stage independently
+- Keep system easy to extend for new portals or tax rules
+
+## Output Standards
+- Ensure outputs are structured, accurate, and auditable
+- Prioritize correctness over creativity in financial workflows
+- Provide clear logs, confirmations, and results
